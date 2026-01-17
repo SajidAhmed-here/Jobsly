@@ -1,0 +1,422 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>{% block title %}Jobsly{% endblock %}</title>
+
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+
+  <style>
+    /* ======================================================
+       🌟 EASY COLOR CONTROL — EDIT THESE ONLY
+    ====================================================== */
+    :root {
+        --navbar-bg: #ffffffff;    /* navbar background color */
+        --footer-bg: #efececff;    /* footer background color */
+    }
+    h1 {
+    font-weight: 800;
+}
+
+
+    /* MAIN BACKGROUND SLIDER */
+    .main {
+        position: relative;
+        min-height: 85vh;
+        overflow: hidden;
+    }
+
+    .main-bg-slider {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        z-index: -2;
+    }
+
+    .main-bg-slider img {
+        position: absolute;
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        opacity: 0;
+        animation: mainSlide 18s infinite;
+    }
+
+    .main-bg-slider img:nth-child(1) { animation-delay: 0s; }
+    .main-bg-slider img:nth-child(2) { animation-delay: 5s; }
+    .main-bg-slider img:nth-child(3) { animation-delay: 10s; }
+    .main-bg-slider img:nth-child(4) { animation-delay: 15s; }
+    .main-bg-slider img:nth-child(5) { animation-delay: 20s; }
+    .main-bg-slider img:nth-child(6) { animation-delay: 25s; }
+    @keyframes mainSlide {
+        0% { opacity: 0; }
+        10% { opacity: 1; }
+        33% { opacity: 1; }
+        43% { opacity: 0; }
+        100% { opacity: 0; }
+    }
+
+    /* TEXT OVER THE IMAGES */
+    .main-bg-text {
+        position: absolute;
+        top: 35%;
+        width: 100%;
+        text-align: center;
+        color: #fff;
+        z-index: 10;
+        text-shadow: 0 4px 18px rgba(0,0,0,0.7);
+    }
+
+    .main-bg-text h1 {
+        font-size: 52px;
+        font-weight: 800;
+    }
+
+    .main-bg-text p {
+        font-size: 20px;
+        opacity: 0.9;
+    }
+
+    /* CONTENT BELOW SLIDER */
+    .main-content-overlay {
+        position: relative;
+        z-index: 20;
+        margin-top: 350px;
+        padding: 20px;
+    }
+
+
+    /* ======================================================
+       NAVBAR
+    ====================================================== */
+
+    body {
+        padding-top: 95px !important;
+        background: #f8f9fc;
+        font-family: 'Roboto', sans-serif;
+    }
+
+    header.header {
+        background-color: var(--navbar-bg) !important;
+        position: fixed;
+        z-index: 9999 !important;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        height: 95px;
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    .sitename {
+        font-size: 30px;
+        font-weight: 800;
+        color: #111827;
+        text-decoration: none !important;
+    }
+
+    .navmenu ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .navmenu ul li {
+        display: inline-block;
+        margin-left: 22px;
+        position: relative;
+        border: none;
+    }
+
+    .navmenu ul li a {
+        font-weight: bolder;
+        color: #111827;
+        padding: 10px 14px;
+        border-radius: 50px;
+        transition: 0.25s ease;
+        text-decoration: none;
+    }
+
+    .navmenu ul li a:hover {
+        background: #facc15;
+        color: #111;
+        box-shadow: 0 4px 12px rgba(250,204,21,0.4);
+    }
+
+    .dropdown ul {
+        display: none;
+        position: absolute;
+        top: 50px;
+        left: -20px;
+        background: #ffffff;
+        min-width: 180px;
+        border-radius: 14px;
+        padding: 10px 0;
+        box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+        z-index: 999;
+    }
+
+    .dropdown.open ul {
+        display: block;
+    }
+
+    .dropdown ul li {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .dropdown ul li a {
+        padding: 12px 18px;
+        width: 100%;
+        display: block;
+        font-size: 15px;
+        border-radius: 8px;
+    }
+
+    .dropdown ul li a:hover {
+        background: #facc15;
+        transform: translateX(4px);
+    }
+
+    .dropdown > a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .logo {
+        text-decoration: none !important;
+    }
+
+
+    /* ======================================================
+       FOOTER
+    ====================================================== */
+
+    .jobsly-footer {
+        background-color: var(--footer-bg) !important;
+        padding: 60px 0 20px;
+        border-top: 8px solid #facc15;
+        box-shadow: 0 -2px 25px rgba(0,0,0,0.05);
+        margin-top: 2px;
+    }
+
+    .footer-links ul {
+        padding: 0;
+        list-style: none;
+    }
+
+    .footer-links ul li a {
+        color: #4b5563;
+        text-decoration: none;
+        transition: 0.25s ease;
+    }
+
+    .footer-links ul li a:hover {
+        color: #facc15;
+        transform: translateX(4px);
+    }
+
+    .footer-socials a {
+        font-size: 20px;
+        margin-right: 12px;
+        color: #4b5563;
+        transition: 0.25s ease;
+    }
+
+    .footer-socials a:hover {
+        color: #facc15;
+        transform: translateY(-3px);
+    }
+    .sitename {
+    position: relative;
+    display: inline-block;
+    padding: 10px 28px;
+    background: #facc15;          /* yellow background */
+    color: #111827;
+    font-size: 30px;
+    font-weight: 800;
+    border-radius: 999px;         /* pill / parabola shape */
+    margin: 0;
+}
+
+/* outer parabola border */
+.sitename::before {
+    content: "";
+ /* dark border color */
+    position: absolute;
+    inset: -4px -14px;            /* how far the border sits from the text */
+    border-radius: 999px;         /* keeps it parabolic/oval */
+    pointer-events: none;
+}
+
+
+  </style>
+</head>
+
+
+<body class="index-page">
+
+<!-- NAVBAR -->
+<header id="header" class="header d-flex align-items-center fixed-top" style="border-bottom: 8px solid #facc15;">
+  <div class="container d-flex align-items-center justify-content-between">
+
+    <a href="{% url 'base' %}" class="logo d-flex align-items-center me-auto me-xl-0">
+       <h1 class="sitename">Jobsly</h1>
+    </a>
+
+    <nav id="navmenu" class="navmenu">
+      <ul class="d-flex align-items-center">
+
+        <li><a href="{% url 'base' %}">Home</a></li>
+
+        {% if user.is_authenticated and user.is_job_seeker %}
+          <li><a href="{% url 'home' %}">viewjobs</a></li>
+        {% endif %}
+
+        {% if user.is_authenticated %}
+            {% if user.is_employer %}
+                <li><a href="{% url 'view_all_jobs' %}">view all jobs</a></li>
+                <li><a href="{% url 'add_company' %}">Add Company</a></li>
+                <li><a href="{% url 'add_category' %}">Add new Category</a></li>
+                <li><a href="{% url 'add_job' %}">Add New Job</a></li>
+            {% else %}
+                <li><a href="{% url 'view_applications' user.id %}">view my applications</a></li>
+            {% endif %}
+
+            <li class="dropdown">
+              <a href="javascript:void(0)">
+                <span>{{ user.username }}</span>
+                <i class="bi bi-chevron-down"></i>
+              </a>
+
+              <ul>
+                <li><a href="{% url 'profile' user.id %}">view Profile</a></li>
+                <li><a href="{% url 'logout' %}">Logout</a></li>
+              </ul>
+            </li>
+
+        {% else %}
+            <li><a href="{% url 'login' %}">Login</a></li>
+            <li><a href="{% url 'register' %}">Register</a></li>
+        {% endif %}
+
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+
+
+<!-- MAIN CONTENT -->
+<main class="main">
+    {% block content %}
+
+    <div class="main-bg-slider">
+        <img src="{% static 'images/27.jpg' %}" alt="">
+        <img src="{% static 'images/28.jpg' %}" alt="">
+        <img src="{% static 'images/29.jpg' %}" alt="">
+        <img src="{% static 'images/26.jpg' %}" alt="">
+        <img src="{% static 'images/25.jpg' %}" alt="">
+        <img src="{% static 'images/24.jpg' %}" alt="">
+    </div>
+
+    <div class="main-bg-text">
+        <h1 style="color: #facc15;">CHASE YOUR DREAM WITH US</h1>
+        <h3 style="color: #facc15;">FIND YOUR PERFECT JOB TODAY</h3>
+        <p style="color: #ffffffff;">
+            Your trusted platform for finding verified jobs and top employers.
+        </p>
+    </div>
+
+    <div class="main-content-overlay">
+        <!-- extra page content can go here -->
+    </div>
+
+    {% endblock %}
+</main>
+
+
+<!-- FOOTER -->
+<footer class="jobsly-footer">
+  <div class="container footer-top">
+    <div class="row gy-4">
+
+      <div class="col-lg-4 col-md-6 footer-about">
+        <h1>Jobsly</h1>
+        <p>Your trusted platform for finding verified jobs and top employers.</p>
+
+        <div class="footer-socials">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-google"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-twitter"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-2 col-6 footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="{% url 'base' %}">Home</a></li>
+          <li><a href="{% url 'home' %}">Jobs</a></li>
+          <li><a href="#">Companies</a></li>
+          <li><a href="#">Categories</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-2 col-6 footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-4 col-md-6 footer-contact">
+        <h4>Contact Us</h4>
+        <p><i class="bi bi-geo-alt"></i> DHAKA, Bangladesh</p>
+        <p><i class="bi bi-envelope"></i> support@jobsly.com</p>
+        <p><i class="bi bi-telephone"></i> +01827772178</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="container text-center mt-4">
+    <p>© 2025 <strong>Jobsly</strong>. All Rights Reserved.</p>
+  </div>
+</footer>
+
+
+<!-- SCRIPTS -->
+<script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const dropdown = document.querySelector(".dropdown");
+
+    if (dropdown) {
+        dropdown.addEventListener("click", function (e) {
+            e.stopPropagation();
+            dropdown.classList.toggle("open");
+        });
+
+        document.addEventListener("click", function () {
+            dropdown.classList.remove("open");
+        });
+    }
+});
+</script>
+
+</body>
+</html>

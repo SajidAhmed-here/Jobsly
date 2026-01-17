@@ -1,0 +1,436 @@
+{% extends "home.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block content %}
+{% if messages %}
+<div id="promo-popup" class="promo-popup">
+    <button class="close-btn">&times;</button>
+
+    <div class="promo-header">
+        <div class="promo-icon">
+            <i class="bi bi-info-lg"></i>
+        </div>
+
+        <div class="promo-text">
+            {% for message in messages %}
+                <h4>{{ message.tags|title }}</h4>
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <a href="#" class="promo-btn close-popup-btn">Okay</a>
+
+</div>
+{% endif %}
+
+<style>
+    
+  /* Notification Popup (Jobsly Theme) */
+.promo-popup {
+    position: fixed;
+    top: 40px;
+    right: 40px;
+    width: 330px;
+    background: #ffffff;
+    color: #111827;
+    padding: 22px;
+    border-radius: 16px;
+    border: 2px solid #facc15;
+    box-shadow: 0 12px 35px rgba(250, 204, 21, 0.25);
+    z-index: 9999;
+    display: none;
+    animation: fadeIn 0.45s ease forwards;
+}
+
+/* Close button */
+.promo-popup .close-btn {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    color: #111;
+    cursor: pointer;
+}
+
+/* Header layout */
+.promo-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Yellow circular icon */
+.promo-icon {
+    width: 48px;
+    height: 48px;
+    background: #facc15;
+    color: #111827;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 6px 18px rgba(250, 204, 21, 0.35);
+}
+
+/* Title & text */
+.promo-text h4 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.promo-text p {
+    font-size: 14px;
+    margin: 4px 0 0;
+    color: #444;
+}
+
+.promo-btn {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 14px;
+    background: #facc15;
+    color: #111827 !important;    /* FIXED */
+    font-weight: 600;
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(250, 204, 21, 0.45);
+    transition: 0.2s ease;
+}
+
+.promo-btn:hover {
+    background: #eab308;
+    transform: translateY(-2px);
+    color: #111827 !important;    /* FIXED */
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+    .delete-btn {
+    display: inline-block;
+    background: #ef4444; /* red-500 */
+    color: white !important;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(239, 68, 68, 0.35);
+    transition: 0.25s ease;
+    margin-left: 30px;
+    margin-top: 30px;
+}
+
+.delete-btn:hover {
+    background: #dc2626; /* darker red */
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(239, 68, 68, 0.55);
+}
+    /* ---------------- Pagination ---------------- */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+.pagination-box {
+    background: #e0dedeff; /* matches card grey */
+    padding: 14px 26px;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.page-btn {
+    padding: 8px 18px;
+    background: #facc15;
+    border-radius: 50px;
+    color: #111827 !important;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 14px;
+    box-shadow: 0 6px 16px rgba(250,204,21,0.40);
+    transition: 0.25s ease;
+}
+
+.page-btn:hover {
+    background: #eab308;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(250,204,21,0.55);
+}
+
+.page-btn.disabled {
+    background: #d6d6d6;
+    color: #777 !important;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.page-number {
+    font-weight: 600;
+    color: #111827;
+    font-size: 15px;
+}
+
+    body {
+        padding-top: 100px;
+        margin-top: 70px;
+        margin-bottom: 100px;
+        background-image: url('{% static "images/a.jpg" %}');
+        background-size: cover;
+    }
+
+    /* ---------------------------------------------------
+       FILTER SIDEBAR
+    ---------------------------------------------------- */
+    .filter-sidebar {
+        background: #ffffff;
+        padding: 22px;
+        border-radius: 20px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+        transition: 0.25s ease;
+    }
+
+    .filter-sidebar:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 36px rgba(0,0,0,0.10);
+    }
+
+    .filter-sidebar label {
+        font-weight: 600;
+        font-size: 14px;
+        margin-top: 10px;
+    }
+
+
+    /* ---------------------------------------------------
+       IMPROVED APPLICANT CARD
+    ---------------------------------------------------- */
+    .applicant-card {
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 32px; /* increased from 26px */
+        border: 1px solid #e6e6e6;
+        margin-bottom: 32px; /* added more bottom spacing */
+        transition: 0.25s ease;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    }
+
+    .applicant-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 34px rgba(0,0,0,0.12);
+    }
+
+    /* ICON BOX */
+    .app-icon-box {
+        background: linear-gradient(135deg, #fffce6, #fff7b5);
+        width: 64px; /* slightly larger */
+        height: 64px; /* slightly larger */
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        color: #facc15;
+        box-shadow: 0 6px 16px rgba(250,204,21,0.35);
+        margin-right: 18px;
+    }
+
+    /* HEADER INSIDE CARD */
+    .applicant-top {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;  /* increased spacing */
+    }
+
+    .applicant-name {
+        font-size: 22px;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 2px;
+    }
+
+    /* SPACED INFO ROWS */
+    .applicant-info-row {
+        margin-left: 10px;
+        margin-top: 14px; /* more spacing between rows */
+        font-size: 15px;
+        padding: 16px 18px; /* increased padding */
+        border-radius: 16px;
+        background: #fffbea;
+        border-left: 5px solid #facc15;
+        color: #374151;
+    }
+
+    /* BUTTON */
+    .btn-crextio {
+        background: #facc15 !important;
+        color: #111827 !important;
+        padding: 10px 24px;
+        border-radius: 999px;
+        font-weight: 600;
+        box-shadow: 0 10px 25px rgba(250, 204, 21, 0.45);
+        transition: 0.25s ease;
+        display: inline-block;
+        margin-left: 10px;
+        margin-top: 18px; /* more space above button */
+        text-decoration: none !important;
+    }
+
+    .btn-crextio:hover {
+        background: #eab308 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 14px 34px rgba(250,204,21,0.55);
+    }
+
+    .btn-outline-secondary {
+        border-radius: 999px !important;
+        padding: 10px 16px;
+    }
+</style>
+
+
+<div class="container mt-4">
+
+    <h2 class="fw-bold mb-4">Applicants for {{ job.title }}</h2>
+
+    <div class="row">
+
+        <!-- ------------------ FILTER SIDEBAR ------------------ -->
+        <div class="col-md-3">
+
+            <div class="filter-sidebar">
+
+                <h5 class="fw-bold mb-3">Filters</h5>
+
+                <form method="GET">
+
+                    <!-- Gender -->
+                    <label>Gender</label>
+                    <select name="gender" class="form-select mb-2">
+                        <option value="">All</option>
+                        <option value="male" {% if gender == "male" %}selected{% endif %}>Male</option>
+                        <option value="female" {% if gender == "female" %}selected{% endif %}>Female</option>
+                        <option value="other" {% if gender == "other" %}selected{% endif %}>Other</option>
+                    </select>
+
+                    <!-- Status -->
+                    <label>Status</label>
+                    <select name="status" class="form-select mb-2">
+                        <option value="">All</option>
+                        <option value="applied" {% if status == "applied" %}selected{% endif %}>Applied</option>
+                        <option value="under_review" {% if status == "under_review" %}selected{% endif %}>Under Review</option>
+                        <option value="offered" {% if status == "offered" %}selected{% endif %}>Offered</option>
+                        <option value="rejected" {% if status == "rejected" %}selected{% endif %}>Rejected</option>
+                    </select>
+
+                    <!-- Age Range -->
+                    <label>Age Range</label>
+                    <div class="row">
+                        <div class="col">
+                            <input type="number" name="min_age" value="{{ min_age }}" placeholder="Min" min="1" max="100" class="form-control mb-2">
+                        </div>
+                        <div class="col">
+                            <input type="number" name="max_age" value="{{ max_age }}" placeholder="Max" min="1" max="100" class="form-control mb-2">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-crextio w-100 mt-3">Apply Filters</button>
+
+                    <a href="{% url 'view_job_applications' job.slug %}"
+                       class="btn btn-outline-secondary w-100 mt-2">
+                        Clear Filters
+                    </a>
+
+                </form>
+            </div>
+
+        </div>
+
+        <!-- ------------------ RIGHT SIDE: APPLICANT LIST ------------------ -->
+        <div class="col-md-9">
+
+            {% for application in page_obj %}
+            <div class="applicant-card">
+
+                <!-- TOP SECTION -->
+                <div class="applicant-top">
+                    <div class="app-icon-box">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <div>
+                        <div class="applicant-name">{{ application.applicant.username }}</div>
+                        <div class="text-muted" style="font-size: 13px;">
+                            Applied • {{ application.status|title }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INFO BLOCKS -->
+                <div class="applicant-info-row">
+                    <strong>Email:</strong> {{ application.applicant.email }}
+                </div>
+
+                <div class="applicant-info-row">
+                    <strong>Phone:</strong> {{ application.phone_number }}
+                </div>
+
+                <!-- BUTTON -->
+                <a href="{% url 'applicant_details' application.id %}" class="btn-crextio">
+                    View Details
+                </a>
+                <button class="delete-btn" onclick="confirmDelete({{ application.id }})">
+                  Delete
+                </button>
+
+            </div>
+            {% empty %}
+            <h4 class="text-muted text-center mt-5">No applicants found.</h4>
+            {% endfor %}
+
+        </div>
+
+    </div>
+    <div class="pagination-container">
+    <div class="pagination-box">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}" class="page-btn">Previous</a>
+        {% else %}
+            <span class="page-btn disabled">Previous</span>
+        {% endif %}
+
+        <span class="page-number">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="page-btn">Next</a>
+        {% else %}
+            <span class="page-btn disabled">Next</span>
+        {% endif %}
+    </div>
+</div>
+
+    <script>
+function confirmDelete(applicationId) {
+    if (confirm("Are you sure you want to delete this application?")) {
+        window.location.href = "/delete_application/" + applicationId + "/";
+    }
+}
+</script>
+</div>
+
+{% endblock %}

@@ -1,0 +1,354 @@
+{% extends "home.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block content %}
+
+{% if messages %}
+<div id="promo-popup" class="promo-popup">
+    <button class="close-btn">&times;</button>
+
+    <div class="promo-header">
+        <div class="promo-icon">
+            <i class="bi bi-info-lg"></i>
+        </div>
+
+        <div class="promo-text">
+            {% for message in messages %}
+                <h4>{{ message.tags|title }}</h4>
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <a href="#" class="promo-btn close-popup-btn">Okay</a>
+
+</div>
+{% endif %}
+
+
+<style>
+    /* Notification Popup (Jobsly Theme) */
+.promo-popup {
+    position: fixed;
+    top: 40px;
+    right: 40px;
+    width: 330px;
+    background: #ffffff;
+    color: #111827;
+    padding: 22px;
+    border-radius: 16px;
+    border: 2px solid #facc15;
+    box-shadow: 0 12px 35px rgba(250, 204, 21, 0.25);
+    z-index: 9999;
+    display: none;
+    animation: fadeIn 0.45s ease forwards;
+}
+
+/* Close button */
+.promo-popup .close-btn {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    color: #111;
+    cursor: pointer;
+}
+
+
+/* Header layout */
+.promo-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Yellow circular icon */
+.promo-icon {
+    width: 48px;
+    height: 48px;
+    background: #facc15;
+    color: #111827;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 6px 18px rgba(250, 204, 21, 0.35);
+}
+
+/* Title & text */
+.promo-text h4 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.promo-text p {
+    font-size: 14px;
+    margin: 4px 0 0;
+    color: #444;
+}
+
+.promo-btn {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 14px;
+    background: #facc15;
+    color: #111827 !important;    /* FIXED */
+    font-weight: 600;
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(250, 204, 21, 0.45);
+    transition: 0.2s ease;
+}
+
+.promo-btn:hover {
+    background: #eab308;
+    transform: translateY(-2px);
+    color: #111827 !important;    /* FIXED */
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.btn-change-password {
+    width: 100%;
+    background: linear-gradient(90deg, #FFD84C, #FFCB05);
+    border: none;
+    border-radius: 40px;
+    padding: 14px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1818ff;
+    text-align: center;
+    display: block;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(255, 200, 0, 0.3);
+    transition: all 0.25s ease;
+}
+
+.btn-change-password:hover {
+    background: linear-gradient(90deg, #FFCC00, #FFC300);
+    color: #333;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(255, 200, 0, 0.45);
+}
+
+.btn-change-password:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 6px rgba(255, 200, 0, 0.25);
+}
+
+
+    .profile-page {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+        background-image: url('{% static "images/30.jpg" %}');
+        background-size: cover;
+    }
+
+    .profile-card {
+        width: 1150px;
+        background: #f6f6f9;
+        border-radius: 32px;
+        display: flex;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        margin-bottom: 50px;
+        margin-top: 50px;
+    }
+
+    /* LEFT PANEL */
+    .profile-left {
+        flex: 1.1;
+        padding: 40px;
+        background: linear-gradient(180deg, #f6f6f9 0%, #fff4df 100%);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .profile-brand {
+        padding: 6px 18px;
+        border-radius: 50px;
+        border: 1px solid rgba(0,0,0,0.1);
+        background: #facc15;
+        font-size: 14px;
+        color: #4b5563;
+        display: inline-block;
+        margin-bottom: 20px;
+    }
+
+    .profile-title {
+        font-size: 26px;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 6px;
+    }
+
+    .profile-sub {
+        color: #6b7280;
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+    .form-control, .form-select {
+        border-radius: 999px;
+        border: 1px solid #e5e7eb;
+        height: 46px;
+        padding-left: 18px;
+        background: rgba(255,255,255,0.9);
+        margin-bottom: 12px;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #facc15;
+        box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.3);
+    }
+
+    .btn-crextio {
+        width: 100%;
+        border-radius: 999px;
+        background: #facc15;
+        color: #111827;
+        font-weight: 600;
+        padding: 12px 0;
+        border: none;
+        margin-top: 12px;
+        box-shadow: 0 10px 20px rgba(250,204,21,0.4);
+        transition: 0.2s;
+    }
+
+    .btn-crextio:hover {
+        background: #eab308;
+        transform: translateY(-2px);
+        box-shadow: 0 14px 28px rgba(250,204,21,0.6);
+    }
+
+    /* RIGHT PANEL */
+    .profile-right {
+        flex: 1.4;
+        background: url('{% static "images/2.jpg" %}') center/cover no-repeat;
+        position: relative;
+    }
+
+    /* TABLE SECTION */
+    .application-box {
+        margin-top: 30px;
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .app-table thead {
+        background: #f8fafc;
+        font-weight: 600;
+    }
+
+    .app-table tbody tr:hover {
+        background: #fefce8;
+    }
+
+    .badge-status {
+        padding: 6px 14px;
+        border-radius: 30px;
+        font-size: 13px;
+        text-transform: capitalize;
+    }
+
+    .bg-applied { background:#e0f2fe; color:#0284c7; }
+    .bg-under_review { background:#fef9c3; color:#ca8a04; }
+    .bg-offered { background:#dcfce7; color:#16a34a; }
+    .bg-rejected { background:#fee2e2; color:#dc2626; }
+
+    @media (max-width: 1000px) {
+        .profile-card { flex-direction: column; }
+        .profile-right { display:none; }
+    }
+   
+</style>
+
+
+<div class="profile-page">
+
+    <div class="profile-card">
+
+        <!-- LEFT SIDE CONTENT -->
+        <div class="profile-left">
+
+            <div class="profile-brand">Jobsly</div>
+
+            <h2 class="profile-title">My Profile</h2>
+            <p class="profile-sub">{{ user.email }}</p>
+
+            <h4 class="fw-bold mb-3 mt-3">Update your profile</h4>
+            <form method="post">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <button type="submit" class="btn-crextio">Submit</button>
+            </form>
+            <a href="{% url 'change_password' %}" class="btn-change-password mt-3">
+                       Change Password
+                   </a>
+
+            {% if is_seeker %}
+            <!-- Applications Table -->
+            <div class="application-box mt-4">
+                <h5 class="fw-bold mb-3">Your Job Applications</h5>
+
+                <table class="table app-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Company</th>
+                            <th>Status</th>
+                            <th>Applied At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for application in applications %}
+                        <tr>
+                            <td class="fw-bold">{{ application.job.title }}</td>
+                            <td>{{ application.job.company.name }}</td>
+                            <td>
+                                <span class="badge-status bg-{{ application.status }}">
+                                    {{ application.status }}
+                                </span>
+                            </td>
+                            <td>{{ application.applied_at }}</td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-3">
+                                No applications found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- RIGHT SIDE IMAGE PANEL -->
+        <div class="profile-right"></div>
+
+    </div>
+
+</div>
+
+<!-- SCRIPTS -->
+<script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+
+
+{% endblock %}

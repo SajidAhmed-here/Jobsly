@@ -1,0 +1,273 @@
+{% extends "base2.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+{% load socialaccount %}
+
+{% block content %}
+{% if messages %}
+<div id="promo-popup" class="promo-popup">
+    <button class="close-btn">&times;</button>
+
+    <div class="promo-header">
+        <div class="promo-icon">
+            <i class="bi bi-info-lg"></i>
+        </div>
+
+        <div class="promo-text">
+            {% for message in messages %}
+                <h4>{{ message.tags|title }}</h4>
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <a href="#" class="promo-btn close-popup-btn">Okay</a>
+
+</div>
+{% endif %}
+
+<style>
+    /* Notification Popup (Jobsly Theme) */
+.promo-popup {
+    position: fixed;
+    top: 40px;
+    right: 40px;
+    width: 330px;
+    background: #ffffff;
+    color: #111827;
+    padding: 22px;
+    border-radius: 16px;
+    border: 2px solid #facc15;
+    box-shadow: 0 12px 35px rgba(250, 204, 21, 0.25);
+    z-index: 9999;
+    display: none;
+    animation: fadeIn 0.45s ease forwards;
+}
+
+/* Close button */
+.promo-popup .close-btn {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    color: #111;
+    cursor: pointer;
+}
+
+/* Header layout */
+.promo-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Yellow circular icon */
+.promo-icon {
+    width: 48px;
+    height: 48px;
+    background: #facc15;
+    color: #111827;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 6px 18px rgba(250, 204, 21, 0.35);
+}
+
+/* Title & text */
+.promo-text h4 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+.promo-text p {
+    font-size: 14px;
+    margin: 4px 0 0;
+    color: #444;
+}
+
+.promo-btn {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 14px;
+    background: #facc15;
+    color: #111827 !important;    /* FIXED */
+    font-weight: 600;
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(250, 204, 21, 0.45);
+    transition: 0.2s ease;
+}
+
+.promo-btn:hover {
+    background: #eab308;
+    transform: translateY(-2px);
+    color: #111827 !important;    /* FIXED */
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Full page background */
+.login-wrapper {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('{% static "images/a.jpg" %}');
+    padding: 20px;
+}
+
+/* Main card */
+.login-card {
+    width: 900px;
+    max-width: 95%;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 22px 60px rgba(0,0,0,0.12);
+    display: flex;
+}
+
+/* Left side (form) */
+.login-left {
+    flex: 1.2;
+    padding: 50px;
+    background: #ffffff;
+}
+
+/* Right side (image) */
+.login-right {
+    flex: 1;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Heading */
+.login-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 15px;
+}
+
+/* Description */
+.text-muted {
+    color: #6b7280 !important;
+}
+
+/* Yellow theme button */
+.btn-yellow {
+    background: #facc15;
+    color: #111827 !important;
+    padding: 11px;
+    width: 100%;
+    border-radius: 999px;
+    border: none;
+    font-weight: 600;
+    transition: 0.2s ease;
+    box-shadow: 0 10px 25px rgba(250, 204, 21, 0.45);
+}
+
+.btn-yellow:hover {
+    background: #eab308;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(250, 204, 21, 0.6);
+}
+
+/* Google button */
+.google-btn {
+    width: 100%;
+    border-radius: 999px;
+    padding: 10px 0;
+    margin-top: 12px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    color: #374151;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.2s ease;
+}
+.sami{
+    display: inline-block;
+    margin-top: 30px;
+    font-size: 14px;
+    margin-left:40%;
+    
+}
+
+.google-btn:hover {
+    background: #f9fafb;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+}
+
+/* Divider line */
+hr {
+    border-top: 1px solid #e5e7eb;
+    margin: 25px 0;
+}
+
+/* Make it responsive */
+@media (max-width: 900px) {
+    .login-card {
+        flex-direction: column;
+    }
+    .login-right {
+        height: 260px;
+    }
+}
+
+
+</style>
+
+
+<div class="login-wrapper">
+
+    <div class="login-card">
+
+        <!-- LEFT FORM SIDE -->
+        <div class="login-left">
+
+            <h2 class="login-title">Welcome Back</h2>
+            <p class="text-muted mb-4">Login to continue your journey with Jobsly.</p>
+
+            <form method="post">
+                {% csrf_token %}
+                {{ form|crispy }}
+
+                <button type="submit" class="btn-yellow mt-3">Login</button>
+            </form>
+            <a  class="sami" href="{% url 'forgetpassword' %}">Forgot Password?</a>
+
+            <hr>
+
+            <!-- Google login -->
+            <a href="{% provider_login_url 'google' %}" class="google-btn">
+                <img src="https://www.svgrepo.com/show/475656/google-color.svg" width="20">
+                Login with Google
+            </a>
+
+        </div>
+
+        <!-- RIGHT IMAGE -->
+        <div class="login-right"
+             style="background-image: url('{% static "images/1.jpg" %}');">
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

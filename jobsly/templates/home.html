@@ -1,0 +1,501 @@
+{% extends "base2.html" %}
+{% load static %}
+
+{% block title %}Find Jobs – Jobsly{% endblock %}
+
+{% block content %}
+{% if messages %}
+<div id="promo-popup" class="promo-popup">
+    <button class="close-btn">&times;</button>
+
+    <div class="promo-header">
+        <div class="promo-icon">
+            <i class="bi bi-info-lg"></i>
+        </div>
+
+        <div class="promo-text">
+            {% for message in messages %}
+                <h4>{{ message.tags|title }}</h4>
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <a href="#" class="promo-btn close-popup-btn">Okay</a>
+
+</div>
+{% endif %}
+
+
+
+<style>
+    /* ---------------- Pagination ---------------- */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+.pagination-box {
+    background: #e0dedeff; /* matches card grey */
+    padding: 14px 26px;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.page-btn {
+    padding: 8px 18px;
+    background: #facc15;
+    border-radius: 50px;
+    color: #111827 !important;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 14px;
+    box-shadow: 0 6px 16px rgba(250,204,21,0.40);
+    transition: 0.25s ease;
+}
+
+.page-btn:hover {
+    background: #eab308;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(250,204,21,0.55);
+}
+
+.page-btn.disabled {
+    background: #d6d6d6;
+    color: #777 !important;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.page-number {
+    font-weight: 600;
+    color: #111827;
+    font-size: 15px;
+}
+
+  /* Notification Popup (Jobsly Theme) */
+.promo-popup {
+    position: fixed;
+    top: 40px;
+    right: 40px;
+    width: 330px;
+    background: #ffffff;
+    color: #111827;
+    padding: 22px;
+    border-radius: 16px;
+    border: 2px solid #facc15;
+    box-shadow: 0 12px 35px rgba(250, 204, 21, 0.25);
+    z-index: 9999;
+    display: none;
+    animation: fadeIn 0.45s ease forwards;
+}
+
+/* Close button */
+.promo-popup .close-btn {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    color: #111;
+    cursor: pointer;
+}
+
+/* Header layout */
+.promo-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Yellow circular icon */
+.promo-icon {
+    width: 48px;
+    height: 48px;
+    background: #facc15;
+    color: #111827;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 6px 18px rgba(250, 204, 21, 0.35);
+}
+
+/* Title & text */
+.promo-text h4 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.promo-text p {
+    font-size: 14px;
+    margin: 4px 0 0;
+    color: #444;
+}
+
+.promo-btn {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 14px;
+    background: #facc15;
+    color: #111827 !important;    /* FIXED */
+    font-weight: 600;
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(250, 204, 21, 0.45);
+    transition: 0.2s ease;
+}
+
+.promo-btn:hover {
+    background: #eab308;
+    transform: translateY(-2px);
+    color: #111827 !important;    /* FIXED */
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
+
+    body {
+        background: #f3f4f6;
+        margin-top: 70px;
+        margin-bottom: 50px;
+        background-image: url('{% static "images/a.jpg" %}');
+        background-size: cover;
+        
+    }
+
+    /* Filter Sidebar */
+    .filter-sidebar {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 18px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    }
+
+    .filter-sidebar h5 {
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #111827;
+    }
+
+    .filter-sidebar label {
+        font-weight: 600;
+        color: #374151;
+        margin-top: 12px;
+    }
+
+    /* --- SEARCH BOX --- */
+    .search-box {
+        background: #fff;
+        padding: 8px 14px;
+        border-radius: 50px;
+        border: 1px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        transition: 0.3s ease;
+    }
+
+    .search-box input {
+        border: none;
+        outline: none;
+        flex: 1;
+        background: transparent;
+        font-size: 14px;
+    }
+
+    .search-box button {
+        background: #facc15;
+        border: none;
+        color: #111827;
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.25s ease;
+    }
+
+    .search-box button:hover {
+        background: #eab308;
+    }
+
+    /* Form Select */
+    .form-select {
+        border-radius: 12px;
+        padding: 10px;
+        border: 1px solid #e5e7eb;
+    }
+
+    .form-select:focus {
+        border-color: #facc15;
+        box-shadow: 0 0 0 2px rgba(250,204,21,0.4);
+    }
+
+    /* Yellow Buttons */
+    .btn-primary {
+        background: #facc15 !important;
+        border: none !important;
+        color: #111827 !important;
+        font-weight: 600;
+        border-radius: 999px;
+        padding: 10px 0;
+        width: 100%;
+        box-shadow: 0 10px 25px rgba(250, 204, 21, 0.45);
+        transition: 0.25s ease;
+    }
+
+    .btn-primary:hover {
+        background: #eab308 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 14px 32px rgba(250, 204, 21, 0.6);
+    }
+
+    .btn-outline-secondary {
+        border-radius: 12px;
+    }
+
+    /* ⭐ JOB CARDS ⭐ */
+    .job-card {
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 25px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+        transition: 0.25s ease;
+    }
+
+    .job-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 22px 50px rgba(0,0,0,0.12);
+    }
+
+    .job-title {
+        font-size: 21px;
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .job-info {
+        font-size: 14px;
+        color: #6b7280;
+    }
+
+    .job-icon {
+        font-size: 34px;
+        color: #facc15;
+        background: #fefce8;
+        padding: 12px;
+        border-radius: 16px;
+    }
+
+    /* ⭐ JOB DETAILS TABLE ⭐ */
+    .job-table {
+        width: 100%;
+        margin-top: 15px;
+        border-collapse: collapse;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fffef3;
+        border: 1px solid #fae79b;
+    }
+
+    .job-table th {
+        background: #facc15;
+        color: #111827;
+        padding: 10px;
+        font-weight: 700;
+        text-align: left;
+        font-size: 15px;
+    }
+
+    .job-table td {
+        padding: 10px;
+        background: #fffbeb;
+        border-bottom: 1px solid #fae79b;
+        color: #374151;
+        font-size: 14px;
+    }
+
+    .job-table tr:last-child td {
+        border-bottom: none;
+    }
+
+</style>
+
+
+<div class="container mt-5">
+
+    <h2 class="fw-bold text-center mb-4 mb-md-5 mt-5">Find Your Dream Job</h2>
+
+    <p class="text-muted text-center mb-5">Search from thousands of verified job posts</p>
+
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-md-3">
+            <div class="filter-sidebar">
+
+                
+
+               
+
+                <form method="GET">
+                        <div class="search-box">
+                        <input type="text" name="search" placeholder="Search..." value="{{ search_query }}">
+                        <button type="submit"><i class="bi bi-search"></i></button>
+                    </div>
+
+                     <h5>Filters</h5>
+                    <div class="col">
+                        <label>Experience</label>
+                         
+                            <input type="number" name="min_experience" value="{{ min_experience }}" placeholder="min_experience" class="form-control mb-2">
+                        </div>
+                        <div class="col">
+                            <input type="number" name="max_experience" value="{{ max_experience }}" placeholder="max_experience"  class="form-control mb-2">
+                        </div>
+
+
+                    <label>Category</label>
+                    <select name="category" class="form-select">
+                        <option value="">Any</option>
+                        {% for category in categories %}
+                        <option value="{{ category.name }}" {% if selected_category == category.name %}selected{% endif %}>
+                            {{ category.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    <label>Company</label>
+                    <select name="company" class="form-select">
+                        <option value="">Any</option>
+                        {% for company in companies %}
+                        <option value="{{ company.name }}" {% if selected_company == company.name %}selected{% endif %}>
+                            {{ company.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                      <div class="col">
+                        <label>Salary</label>
+                         
+                            <input type="number" name="min_salary" value="{{ min_salary }}" placeholder="min_salary" class="form-control mb-2">
+                        </div>
+                        <div class="col">
+                            <input type="number" name="max_salary" value="{{ max_salary }}" placeholder="max_salary"  class="form-control mb-2">
+                        </div>
+                    <label>Location</label>
+                    <select name="location" class="form-select">
+                        <option value="">Any</option>
+                        {% for location in locations %}
+                        <option value="{{ location }}" {% if selected_location == location %}selected{% endif %}>
+                            {{ location }}
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    <button type="submit" class="btn btn-primary w-100 mt-3">Apply Filters</button>
+                    <a href="{% url 'home' %}" class="btn btn-outline-secondary w-100 mt-2">Clear</a>
+
+                </form>
+
+            </div>
+        </div>
+
+
+        <!-- Job Cards -->
+        <div class="col-md-9">
+
+            <div class="row">
+
+                {% for j in page_obj %}
+                <div class="col-md-6 mb-4">
+
+                    <div class="job-card">
+
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-briefcase job-icon"></i>
+                            <span class="job-title ms-3">{{ j.title }}</span>
+                        </div>
+
+                        <!-- ⭐ NEW COLORFUL TABLE ⭐ -->
+                        <table class="job-table">
+                            <tr>
+                                <th>Company</th>
+                                <td>{{ j.company.name }}</td>
+                            </tr>
+                            <tr>
+                                <th>Location</th>
+                                <td>{{ j.location }}</td>
+                            </tr>
+                            <tr>
+                                <th>Salary</th>
+                                   {% if j.salary|stringformat:"s" == "0.00" %}
+                                  <td>Negotiable</td>
+                                   {% else %}
+                                    <td>{{ j.salary }}</td>
+                                   {% endif %}
+                               
+                            </tr>
+                           
+                        </table>
+
+                        <a href="{% url 'details' j.slug %}" class="btn btn-primary mt-3">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+                {% empty %}
+
+                <div class="col-12 text-center p-5">
+                    <h4>No jobs found</h4>
+                    <p class="text-muted">Try changing the filters.</p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class="pagination-container">
+    <div class="pagination-box">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}" class="page-btn">Previous</a>
+        {% else %}
+            <span class="page-btn disabled">Previous</span>
+        {% endif %}
+
+        <span class="page-number">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="page-btn">Next</a>
+        {% else %}
+            <span class="page-btn disabled">Next</span>
+        {% endif %}
+    </div>
+</div>
+
+
+</div>
+
+{% endblock %}

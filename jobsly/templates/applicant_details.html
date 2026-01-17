@@ -1,0 +1,327 @@
+{% extends "home.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block content %}
+{% if messages %}
+<div id="promo-popup" class="promo-popup">
+    <button class="close-btn">&times;</button>
+
+    <div class="promo-header">
+        <div class="promo-icon">
+            <i class="bi bi-info-lg"></i>
+        </div>
+
+        <div class="promo-text">
+            {% for message in messages %}
+                <h4>{{ message.tags|title }}</h4>
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <a href="#" class="promo-btn close-popup-btn">Okay</a>
+
+</div>
+{% endif %}
+
+
+<style>
+     /* Notification Popup (Jobsly Theme) */
+.promo-popup {
+    position: fixed;
+    top: 40px;
+    right: 40px;
+    width: 330px;
+    background: #ffffff;
+    color: #111827;
+    padding: 22px;
+    border-radius: 16px;
+    border: 2px solid #facc15;
+    box-shadow: 0 12px 35px rgba(250, 204, 21, 0.25);
+    z-index: 9999;
+    display: none;
+    animation: fadeIn 0.45s ease forwards;
+}
+
+/* Close button */
+.promo-popup .close-btn {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    color: #111;
+    cursor: pointer;
+}
+
+/* Header layout */
+.promo-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Yellow circular icon */
+.promo-icon {
+    width: 48px;
+    height: 48px;
+    background: #facc15;
+    color: #111827;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 6px 18px rgba(250, 204, 21, 0.35);
+}
+
+/* Title & text */
+.promo-text h4 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.promo-text p {
+    font-size: 14px;
+    margin: 4px 0 0;
+    color: #444;
+}
+
+.promo-btn {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 14px;
+    background: #facc15;
+    color: #111827 !important;    /* FIXED */
+    font-weight: 600;
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(250, 204, 21, 0.45);
+    transition: 0.2s ease;
+}
+
+.promo-btn:hover {
+    background: #eab308;
+    transform: translateY(-2px);
+    color: #111827 !important;    /* FIXED */
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+    body {
+        padding-top: 110px;
+        margin-bottom: 100px;
+        background-image: url('{% static "images/c.jpg" %}');
+        background-size: cover;
+        margin-top: 70px;
+    }
+
+    /* Main container layout */
+    .details-container {
+        display: flex;
+        background: white;
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        margin-bottom: 40px;
+    }
+
+    /* LEFT SIDE CONTENT */
+    .details-left {
+        flex: 1.1;
+        padding: 40px;
+        background: #ffffff;
+    }
+
+    /* RIGHT SIDE IMAGE */
+    .details-right {
+        flex: 0.9;
+        background-size: cover;
+        background-position: center;
+        min-height: 450px;
+    }
+
+    .section-title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #111827;
+    }
+
+    .section-sub {
+        color: #6b7280;
+        margin-bottom: 20px;
+    }
+
+    .info-card {
+        background: white;
+        padding: 25px;
+        border-radius: 22px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+        margin-bottom: 25px;
+    }
+
+    .resume-card {
+        background: #fefce8;
+        border: 1px solid #facc15;
+        box-shadow: 0 6px 18px rgba(250, 204, 21, 0.25);
+        border-radius: 22px;
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+
+    .btn-crextio {
+        background: #facc15;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-weight: 600;
+        color: #111;
+        transition: 0.2s;
+        text-decoration: none !important;
+    }
+    .btn-crextio:hover {
+        background: #eab308;
+        transform: translateY(-2px);
+        box-shadow: 0 14px 28px rgba(250, 204, 21, 0.6);
+        
+    }
+
+    .status-card {
+        background: white;
+        padding: 25px;
+        border-radius: 22px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    }
+
+    /* -------------------------------------
+       ⭐ COLORFUL TABLE STYLE (YELLOW + ORANGE)
+       ------------------------------------- */
+
+    .info-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+
+    .info-table th {
+        background: #facc15 !important;
+        color: #111827;
+        font-weight: 700;
+        padding: 14px 16px;
+        width: 35%;
+        border-bottom: 2px solid #f3d98b;
+        font-size: 15px;
+    }
+
+    .info-table td {
+        background: #fff7e6;
+        padding: 14px 16px;
+        color: #374151;
+        border-bottom: 2px solid #f3e2b8;
+        font-size: 15px;
+    }
+
+    .info-table tr:nth-child(even) td {
+        background: #fff3d6;
+    }
+
+    .info-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    @media (max-width: 900px) {
+        .details-container {
+            flex-direction: column;
+        }
+        .details-right {
+            height: 260px;
+        }
+    }
+</style>
+
+
+<div class="container">
+
+    <!-- MAIN CARD WITH SIDE IMAGE -->
+    <div class="details-container">
+
+        <!-- LEFT SIDE DETAILS -->
+        <div class="details-left">
+
+            <h2 class="section-title">
+                <i class="bi bi-person-lines-fill"></i> Applicant Details
+            </h2>
+
+            <p class="section-sub">Full profile and resume preview</p>
+
+            <!-- Personal Info -->
+            <div class="info-card">
+                <h5 class="fw-bold mb-3">
+                    <i class="bi bi-person-circle"></i> {{ applicant.applicant.username }}
+                </h5>
+
+                <table class="table info-table">
+                    <tr><th>Name</th><td>{{ applicant.applicant.username }}</td></tr>
+                    <tr><th>Email</th><td>{{ applicant.email }}</td></tr>
+                    <tr><th>Phone</th><td>{{ applicant.phone_number }}</td></tr>
+                    <tr><th>Gender</th><td>{{ applicant.gender }}</td></tr>
+                    <tr><th>Address</th><td>{{ applicant.address }}</td></tr>
+                    <tr><th>Age</th><td>{{ applicant.age }}</td></tr>
+                </table>
+            </div>
+
+            <!-- Resume -->
+            <div class="resume-card">
+                <h5 class="fw-bold"><i class="bi bi-file-earmark-person"></i> Resume</h5>
+                <p class="mt-2">{{ applicant.applicant.username }}'s resume is available below:</p>
+
+                <a href="{{ applicant.resume.url }}" class="btn-crextio mt-2" download>
+                    Download Resume
+                </a>
+
+                <p class="text-muted mt-3">Applied on: {{ applicant.applied_at }}</p>
+            </div>
+
+            <!-- Status Update -->
+            <div class="status-card mt-4">
+                <h5 class="fw-bold mb-3">Update Application Status</h5>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <select name="status" class="form-select mb-3">
+                        <option value="applied" {% if applicant.status == "applied" %} selected {% endif %}>Applied</option>
+                        <option value="under_review" {% if applicant.status == "under_review" %} selected {% endif %}>Under Review</option>
+                        <option value="offered" {% if applicant.status == "offered" %} selected {% endif %}>Offered</option>
+                        <option value="rejected" {% if applicant.status == "rejected" %} selected {% endif %}>Rejected</option>
+                    </select>
+
+                    <button type="submit" class="btn-crextio">Update Status</button>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE: IMAGE -->
+        <div class="details-right"
+             style="background-image: url('{% static "images/2.jpg" %}');">
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
